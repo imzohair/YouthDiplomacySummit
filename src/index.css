@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════════════════════ */
+@keyframes bgShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes noiseFloat {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-2%, -1%); }
+  50%  { transform: translate(-1%, -2%); }
+  75%  { transform: translate(1%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(59,111,255,0.15); }
+  50%       { box-shadow: 0 0 40px rgba(59,111,255,0.35); }
+}
+
+@keyframes navGlow {
+  from { box-shadow: 0 8px 40px rgba(59,111,255,0.10), 0 2px 0 rgba(255,255,255,0.95) inset; }
+  to   { box-shadow: 0 12px 48px rgba(59,111,255,0.22), 0 2px 0 rgba(255,255,255,0.95) inset; }
+}
+
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes floatA {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes floatB {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-7px) rotate(-1deg); }
+}
+
+@keyframes floatC {
+  0%, 100% { transform: translateY(0px); }
+  33%       { transform: translateY(-5px); }
+  66%       { transform: translateY(3px); }
+}
+
+@keyframes driftA {
+  0%, 100% { transform: translate(0, 0); }
+  33%  { transform: translate(8px, -6px); }
+  66%  { transform: translate(-5px, 4px); }
+}
+
+@keyframes driftB {
+  0%, 100% { transform: translate(0, 0); }
+  33%  { transform: translate(-7px, 5px); }
+  66%  { transform: translate(4px, -8px); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════════════════ */
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    cursor: none;
+  }
+
+  body {
+    background:
+      linear-gradient(
+        170deg,
+        #a8d8f0 0%,
+        #b8dfff 8%,
+        #c5e6ff 18%,
+        #bddcf8 30%,
+        #cce8ff 42%,
+        #d4ecff 55%,
+        #dff0ff 68%,
+        #e8f5ff 82%,
+        #f2faff 100%
+      );
+    background-size: 300% 300%;
+    animation: bgShift 18s ease infinite;
+    background-attachment: fixed;
+    color: #0d1526;
+  }
+
+  /* Dot-grid texture overlay */
+  .bg-lines {
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(59, 111, 255, 0.09) 1px, transparent 1px);
+    background-size: 34px 34px;
+    z-index: -1;
+    pointer-events: none;
+    animation: noiseFloat 30s linear infinite;
+  }
+
+  a, button { cursor: none; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENTS
+═══════════════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Premium Glass Panel ── */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.52);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.80);
+    border-radius: 20px;
+    box-shadow:
+      0 4px 24px rgba(59, 111, 255, 0.08),
+      0 1px 0 rgba(255,255,255,0.95) inset,
+      0 -1px 0 rgba(59,111,255,0.04) inset;
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+  }
+
+  .glass-panel:hover {
+    box-shadow:
+      0 16px 48px rgba(59, 111, 255, 0.18),
+      0 1px 0 rgba(255,255,255,0.95) inset,
+      0 0 0 1px rgba(59,111,255,0.12);
+    transform: translateY(-4px);
+  }
+
+  /* ── Deep card — for committees/awards ── */
+  .deep-card {
+    background: rgba(255, 255, 255, 0.60);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    box-shadow:
+      0 2px 0 rgba(255,255,255,1) inset,
+      0 -2px 12px rgba(59,111,255,0.06) inset,
+      0 8px 32px rgba(59,111,255,0.10);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .deep-card:hover {
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 2px 0 rgba(255,255,255,1) inset,
+      0 -2px 12px rgba(59,111,255,0.08) inset,
+      0 24px 64px rgba(59,111,255,0.22),
+      0 0 0 1px rgba(59,111,255,0.15);
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  /* ── Floating idle animations ── */
+  .float-a { animation: floatA 5s ease-in-out infinite; }
+  .float-b { animation: floatB 6.5s ease-in-out infinite; }
+  .float-c { animation: floatC 8s ease-in-out infinite; }
+  .drift-a  { animation: driftA 12s ease-in-out infinite; }
+  .drift-b  { animation: driftB 14s ease-in-out infinite; }
+
+  /* ── Diagonal stripe pattern ── */
+  .stripe-bg {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(59, 111, 255, 0.04) 0px,
+      rgba(59, 111, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 48px
+    );
+  }
+
+  /* ── Cross-hatch ── */
+  .hatch-bg {
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        rgba(59, 111, 255, 0.035) 0px,
+        rgba(59, 111, 255, 0.035) 1px,
+        transparent 1px,
+        transparent 32px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(59, 111, 255, 0.022) 0px,
+        rgba(59, 111, 255, 0.022) 1px,
+        transparent 1px,
+        transparent 32px
+      );
+  }
+
+  /* ── Floating pill navbar ── */
+  .nav-pill {
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    border-radius: 9999px;
+    box-shadow:
+      0 8px 40px rgba(59, 111, 255, 0.12),
+      0 2px 0 rgba(255,255,255,0.98) inset;
+    transition: box-shadow 0.4s ease;
+  }
+
+  .nav-pill.scrolled {
+    box-shadow:
+      0 12px 48px rgba(59, 111, 255, 0.22),
+      0 2px 0 rgba(255,255,255,0.98) inset;
+    animation: navGlow 2s ease-in-out infinite alternate;
+  }
+
+  /* ── Nav link ── */
+  .nav-link {
+    position: relative;
+    color: #2d3e62;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover { color: #3b6fff; }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, #3b6fff, #7ab3ff);
+    border-radius: 2px;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-link:hover::after { width: 100%; }
+
+  .nav-link.active {
+    color: #3b6fff;
+  }
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  /* ── Ripple button effect ── */
+  .ripple-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple-btn::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    width: 100px;
+    height: 100px;
+    margin-top: -50px;
+    margin-left: -50px;
+    top: var(--y, 50%);
+    left: var(--x, 50%);
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  .ripple-btn:active::after {
+    transform: scale(4);
+    opacity: 0;
+    transition: 0s;
+  }
+
+  /* ── Section heading accent ── */
+  .section-accent {
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #3b6fff, #7ab3ff);
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  /* ── Country node ── */
+  .country-node {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.80);
+    border-radius: 9999px;
+    box-shadow:
+      0 4px 16px rgba(59,111,255,0.08),
+      0 1px 0 rgba(255,255,255,0.95) inset;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+
+  .country-node:hover {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 12px 40px rgba(59,111,255,0.20),
+      0 0 0 2px rgba(59,111,255,0.15),
+      0 1px 0 rgba(255,255,255,0.95) inset;
+    transform: translateY(-6px) scale(1.08);
+  }
+
+  /* ── Pulse glow (register CTA) ── */
+  .pulse-glow {
+    animation: pulseGlow 2.5s ease-in-out infinite;
+  }
+
+  .hover-trigger { /* Marker for custom cursor */ }
+}
