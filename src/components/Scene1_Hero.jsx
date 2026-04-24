@@ -317,7 +317,7 @@ export default function Scene1_Hero() {
   const titleLines = ["Youth", "Diplomacy", "Summit 2026"];
 
   return (
-    <section ref={containerRef} id="home" className="relative w-full h-screen min-h-[800px] pt-[120px] flex items-center">
+    <section ref={containerRef} id="home" className="relative w-full min-h-screen pt-[100px] md:pt-[120px] flex items-center pb-12">
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
         <motion.div 
           style={{ y: bgParallax }}
@@ -326,10 +326,10 @@ export default function Scene1_Hero() {
         />
       </div>
       
-      <div className="container mx-auto px-8 w-full max-w-[1400px] flex flex-col md:flex-row relative z-10">
+      <div className="container mx-auto px-5 md:px-8 w-full max-w-[1400px] flex flex-col md:flex-row relative z-10 gap-8 md:gap-0">
         
-        {/* Left Column 55% */}
-        <div className="w-full md:w-[55%] flex flex-col justify-center pr-8">
+        {/* Left Column */}
+        <div className="w-full md:w-[55%] flex flex-col justify-center text-center md:text-left items-center md:items-start md:pr-8">
           <motion.div 
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}
             className="flex items-center gap-3 mb-6"
@@ -339,7 +339,7 @@ export default function Scene1_Hero() {
           </motion.div>
 
           {/* Title block */}
-          <h1 className="font-syne font-extrabold text-[clamp(52px,7vw,88px)] text-primary leading-[1.1] mb-6">
+          <h1 className="font-syne font-extrabold text-[clamp(44px,10vw,88px)] text-primary leading-[1.1] mb-5">
             {['Youth', 'Diplomacy'].map((line, i) => (
               <span key={i} className="block overflow-visible">
                 <motion.span
@@ -380,38 +380,50 @@ export default function Scene1_Hero() {
           {/* Clean date row — timer is now in the heading */}
           <motion.div 
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3 }}
-            className="font-inter text-[13px] text-muted mb-8"
+            className="font-inter text-[12px] md:text-[13px] text-muted mb-8"
           >
-            Event: <span className="text-primary font-medium">May 2, 2026</span> · MJCET, Hyderabad
+            Event: <span className="text-primary font-medium">May 1–2, 2026</span> · MJCET, Hyderabad
           </motion.div>
 
           <motion.div 
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.4 }}
-            className="flex items-center gap-4"
+            className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto"
           >
             <motion.a
               href="https://docs.google.com/forms/d/e/1FAIpQLSdhIlsF7XAuvD1tW1OS9gwYXLiPbXwNtth1hwLIlKGzHLScjw/viewform" target="_blank"
               whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(59,111,255,0.4)" }}
               whileTap={{ scale: 0.95 }}
-              className="bg-gradient-to-br from-[#3b6fff] to-[#5b8aff] text-white rounded-full px-9 py-[14px] font-inter font-semibold text-[15px] hover-trigger transition-shadow duration-300 inline-flex shrink-0"
+              className="bg-gradient-to-br from-[#3b6fff] to-[#5b8aff] text-white rounded-full px-9 py-[14px] font-inter font-semibold text-[15px] hover-trigger transition-shadow duration-300 w-full sm:w-auto text-center shrink-0"
             >
               Enter the Summit
             </motion.a>
-            <a href="#about" className="font-inter text-[#3b6fff] text-[15px] hover:underline hover-trigger shrink-0 transition-colors">
-              Explore ↓
-            </a>
+            
+            <div className="flex items-center gap-4 mt-2 sm:mt-0">
+              <a href="#about" className="font-inter text-[#3b6fff] text-[15px] hover:underline hover-trigger shrink-0 transition-colors">
+                Explore ↓
+              </a>
 
-            {/* Thin vertical divider */}
-            <div className="w-[1px] h-[40px] bg-black/10 shrink-0" />
+              {/* Thin vertical divider */}
+              <div className="w-[1px] h-[40px] bg-black/10 shrink-0 hidden sm:block" />
 
-            {/* Compact urgency timer — same baseline as buttons */}
-            <CompactCountdown />
+              {/* Compact urgency timer — hidden on mobile */}
+              <div className="hidden sm:block">
+                <CompactCountdown />
+              </div>
+            </div>
           </motion.div>
+          
+          {/* Mobile urgency timer */}
+          <div className="sm:hidden mt-8 w-full flex justify-center">
+             <CompactCountdown />
+          </div>
         </div>
 
-        {/* Right Column 45% */}
-        <div className="w-full md:w-[45%] flex items-center justify-center relative mt-16 md:mt-0">
-          <SVGGlobe scrollYProgress={scrollYProgress} />
+        {/* Right Column */}
+        <div className="w-full md:w-[45%] flex items-center justify-center relative mt-12 md:mt-0">
+          <div className="scale-75 sm:scale-100 origin-center w-full flex justify-center">
+            <SVGGlobe scrollYProgress={scrollYProgress} />
+          </div>
         </div>
 
         {/* Floating absolute panels over the layout */}

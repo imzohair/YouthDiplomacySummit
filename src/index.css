@@ -75,6 +75,14 @@
     margin: 0;
     padding: 0;
     cursor: none;
+    /* Prevent horizontal overflow on mobile */
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Use dvh for proper mobile viewport height */
+  html {
+    height: -webkit-fill-available;
   }
 
   body {
@@ -95,6 +103,14 @@
     animation: bgShift 18s ease infinite;
     background-attachment: fixed;
     color: #0d1526;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+  }
+
+  /* On touch/mobile: re-enable cursor and disable custom cursor */
+  @media (hover: none) and (pointer: coarse) {
+    html, body { cursor: auto; }
+    a, button { cursor: pointer; }
   }
 
   /* Dot-grid texture overlay */
@@ -110,6 +126,11 @@
   }
 
   a, button { cursor: none; }
+
+  /* Prevent all children from causing overflow */
+  * { box-sizing: border-box; }
+
+  section, div { max-width: 100%; }
 }
 
 /* ═══════════════════════════════════════════════════════

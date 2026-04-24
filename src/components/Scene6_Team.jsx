@@ -12,6 +12,15 @@ const team = [
   { id: 8, name: 'Bilal Hassan', role: 'USG Committees', dept: 'Secretariat', top: '75%', left: '25%' }
 ];
 
+const deptColors = {
+  'Secretariat':      '#3b6fff',
+  'Delegate Affairs': '#8b5cf6',
+  'Logistics':        '#06b6d4',
+  'Media':            '#f59e0b',
+  'IT':               '#10b981',
+  'Finance':          '#c9a84c',
+};
+
 export default function Scene6_Team() {
   const [hoveredNode, setHoveredNode] = useState(null);
 
@@ -20,23 +29,27 @@ export default function Scene6_Team() {
   };
 
   return (
-    <section id="team" className="relative w-full py-24 z-10 overflow-hidden min-h-[800px] hatch-bg">
-      <div className="container mx-auto px-8 relative h-full">
+    <section id="team" className="relative w-full py-16 md:py-24 z-10 overflow-hidden min-h-[800px] hatch-bg">
+      <div className="container mx-auto px-5 md:px-8 relative h-full">
         
         {/* Watermark Heading */}
-        <div className="absolute top-0 left-8 font-syne font-extrabold text-[72px] text-primary opacity-[0.06] select-none pointer-events-none tracking-tight">
+        <div className="absolute top-0 left-5 md:left-8 font-syne font-extrabold text-[48px] md:text-[72px] text-primary opacity-[0.06] select-none pointer-events-none tracking-tight">
           The Organizers
         </div>
         
-        <h2 className="font-syne font-bold text-[36px] text-primary relative z-10 mb-12 pt-8">
-          The Organizers
-        </h2>
+        <div className="pt-6 md:pt-8 mb-8 md:mb-12">
+          <h2 className="font-syne font-bold text-[28px] md:text-[36px] text-primary relative z-10">
+            The Organizers
+          </h2>
+          <p className="font-inter text-[13px] text-muted md:hidden mt-1">The team behind YDS 2026</p>
+        </div>
 
-        <div className="relative w-full h-[600px] flex md:block flex-wrap gap-6 md:gap-0 mt-[20px]">
+        {/* DESKTOP VIEW: Scattered Absolute Avatars */}
+        <div className="hidden md:block relative w-full h-[600px] mt-[20px]">
           {team.map((member) => (
             <motion.div
               key={member.id}
-              className="md:absolute flex flex-col items-center hover-trigger"
+              className="absolute flex flex-col items-center hover-trigger"
               style={{
                 left: member.left,
                 top: member.top,
@@ -86,6 +99,51 @@ export default function Scene6_Team() {
             </motion.div>
           ))}
         </div>
+
+        {/* MOBILE VIEW: Grid Layout */}
+        <div className="md:hidden grid grid-cols-2 sm:grid-cols-3 gap-4">
+          {team.map((member, i) => {
+            const color = deptColors[member.dept] || '#3b6fff';
+            return (
+              <motion.div
+                key={member.id}
+                className="flex flex-col items-center text-center relative group"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ delay: i * 0.07, duration: 0.5, ease: 'easeOut' }}
+              >
+                {/* Card */}
+                <div className="w-full glass-panel p-4 flex flex-col items-center gap-3">
+                  {/* Avatar */}
+                  <div
+                    className="w-[56px] h-[56px] rounded-full flex items-center justify-center"
+                    style={{ background: color + '18', border: `2px solid ${color}33` }}
+                  >
+                    <span className="font-syne font-bold text-[18px]" style={{ color }}>
+                      {getInitials(member.name)}
+                    </span>
+                  </div>
+
+                  {/* Info */}
+                  <div>
+                    <div className="font-syne font-bold text-[13px] text-primary">{member.name}</div>
+                    <div className="font-inter font-light text-[11px] text-muted mt-0.5">{member.role}</div>
+                  </div>
+
+                  {/* Dept badge */}
+                  <span
+                    className="inline-block px-2.5 py-0.5 rounded-full font-inter font-medium text-[10px]"
+                    style={{ background: color + '18', color, border: `1px solid ${color}33` }}
+                  >
+                    {member.dept}
+                  </span>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { RegistrationCountdown } from './Scene1_Hero';
 import NSSLogo from './NSSLogo';
 
-const MagnetButton = ({ children, onClick }) => {
+const MagnetButton = ({ children, onClick, fullWidth = false }) => {
   const ref = useRef(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
@@ -29,7 +29,9 @@ const MagnetButton = ({ children, onClick }) => {
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
-      className="bg-gradient-to-br from-[#3b6fff] to-[#6ba0ff] text-white font-inter font-semibold text-[16px] rounded-full px-12 py-4 hover-trigger relative"
+      className={`bg-gradient-to-br from-[#3b6fff] to-[#6ba0ff] text-white font-inter font-semibold text-[15px] md:text-[16px] rounded-full px-10 md:px-12 py-4 hover-trigger relative ${
+        fullWidth ? 'w-full sm:w-auto' : ''
+      }`}
     >
       {/* Idle Pulse Ring */}
       <motion.div 
@@ -58,7 +60,7 @@ export default function Scene9_CTA() {
   });
 
   return (
-    <section className="relative w-full h-screen min-h-[700px] flex flex-col pt-20"
+    <section className="relative w-full min-h-screen flex flex-col pt-16 md:pt-20"
       style={{
         backgroundImage: 'url(/un-hall-bg.png)',
         backgroundSize: 'cover',
@@ -88,13 +90,13 @@ export default function Scene9_CTA() {
         </svg>
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center container mx-auto px-8 relative z-10 text-center">
+      <div className="flex-1 flex flex-col items-center justify-center container mx-auto px-5 md:px-8 relative z-10 text-center py-12 md:py-0">
         
         {/* NSS MJCET Logo — center top */}
-        <NSSLogo size={52} className="mb-4 opacity-90" />
+        <NSSLogo size={44} className="mb-4 opacity-90" />
 
         <motion.h2 
-          className="font-syne font-extrabold text-white text-[clamp(40px,6vw,80px)] leading-[0.92] max-w-[800px] mx-auto mb-8"
+          className="font-syne font-extrabold text-white text-[clamp(32px,7vw,80px)] leading-[0.95] max-w-[800px] mx-auto mb-6 md:mb-8"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -118,7 +120,7 @@ export default function Scene9_CTA() {
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
           viewport={{ once: true }}
-          className="font-inter font-light text-[18px] text-white/60 mb-12 max-w-[500px]"
+          className="font-inter font-light text-[15px] md:text-[18px] text-white/60 mb-8 md:mb-12 max-w-[500px] px-4 md:px-0"
         >
           Finalize your delegation credentials. The global forum is preparing for assembly.
         </motion.p>
@@ -128,9 +130,9 @@ export default function Scene9_CTA() {
            whileInView={{ opacity: 1, y: 0 }}
            transition={{ delay: 1 }}
            viewport={{ once: true }}
-           className="flex flex-col items-center gap-8"
+           className="flex flex-col items-center gap-6 md:gap-8 w-full px-4 md:px-0"
         >
-           <MagnetButton onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSdhIlsF7XAuvD1tW1OS9gwYXLiPbXwNtth1hwLIlKGzHLScjw/viewform', '_blank')}>
+           <MagnetButton onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSdhIlsF7XAuvD1tW1OS9gwYXLiPbXwNtth1hwLIlKGzHLScjw/viewform', '_blank')} fullWidth>
              Register Now
            </MagnetButton>
            

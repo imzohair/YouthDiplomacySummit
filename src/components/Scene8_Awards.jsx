@@ -32,16 +32,18 @@ export default function Scene8_Awards() {
   const [hoverIndex, setHoverIndex] = useState(null);
 
   return (
-    <section id="awards" className="relative w-full py-32 z-10 overflow-hidden stripe-bg">
-      <div className="container mx-auto px-8 relative flex flex-col items-center">
-        <div className="absolute top-0 center font-syne font-extrabold text-[96px] text-primary opacity-[0.04] select-none pointer-events-none tracking-tight">
+    <section id="awards" className="relative w-full py-16 md:py-32 z-10 overflow-hidden stripe-bg">
+      <div className="container mx-auto px-5 md:px-8 relative flex flex-col items-center">
+        <div className="absolute top-0 center font-syne font-extrabold text-[48px] md:text-[96px] text-primary opacity-[0.04] select-none pointer-events-none tracking-tight">
           Recognition
         </div>
-        <h2 className="font-syne font-bold text-[48px] text-primary text-center mb-[100px] relative z-10">
+        <h2 className="font-syne font-bold text-[32px] md:text-[48px] text-primary text-center mb-10 md:mb-[100px] relative z-10">
           Recognition
         </h2>
+
+        {/* DESKTOP VIEW: Fan layout */}
         <motion.div
-          className="relative w-full max-w-[900px] h-[380px] flex justify-center items-center"
+          className="hidden md:flex relative w-full max-w-[900px] h-[380px] justify-center items-center"
           initial={{ scale: 0.85, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -91,6 +93,36 @@ export default function Scene8_Awards() {
             );
           })}
         </motion.div>
+
+        {/* MOBILE VIEW: Stacked Cards */}
+        <div className="md:hidden flex flex-col gap-4 w-full relative z-20">
+          {[...awardsData].reverse().map((award, i) => (
+            <motion.div
+              key={award.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="rounded-[20px] overflow-hidden shadow-lg w-full"
+              style={{
+                background: 'rgba(255,255,255,0.82)',
+                backdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255,255,255,0.90)',
+              }}
+            >
+              {/* Top bar */}
+              <div className="w-full py-4 px-5 flex items-center gap-3" style={{ background: award.gradient }}>
+                <span className="text-[28px]">{award.icon}</span>
+                <h3 className="font-syne font-bold text-[16px] text-white">{award.title}</h3>
+              </div>
+              {/* Body */}
+              <div className="px-5 py-4" style={{ background: 'rgba(255,255,255,0.90)' }}>
+                <p className="font-inter font-light text-[13px] text-muted leading-relaxed">{award.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
       </div>
     </section>
   );

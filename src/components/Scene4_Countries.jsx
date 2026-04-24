@@ -1,10 +1,8 @@
 import { motion } from 'framer-motion';
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 
-// Committees from the event
 const COMMITTEES = ['UNGA-DISEC', 'UNHRC', 'ECOSOC', 'WHO'];
 
-// 20 countries from the image, each assigned to 1–2 committees
 const countries = [
   { code: 'us',  name: 'United States',  flag: '🇺🇸', committees: ['UNGA-DISEC', 'WHO'] },
   { code: 'cn',  name: 'China',          flag: '🇨🇳', committees: ['UNGA-DISEC', 'ECOSOC'] },
@@ -38,7 +36,6 @@ const scatterPos = [
 
 const driftVariants = ['drift-a', 'drift-b', 'float-a', 'float-b', 'float-c'];
 
-// Committee badge colors
 const committeeColors = {
   'UNGA-DISEC': { bg: '#3b6fff', text: '#fff' },
   'UNHRC':      { bg: '#8b5cf6', text: '#fff' },
@@ -48,32 +45,33 @@ const committeeColors = {
 
 export default function Scene4_Countries() {
   const [hovered, setHovered] = useState(null);
+  const [selectedMobile, setSelectedMobile] = useState(null);
 
   return (
-    <section id="countries" className="relative w-full z-10 overflow-hidden stripe-bg" style={{ minHeight: '820px' }}>
+    <section id="countries" className="relative w-full z-10 overflow-hidden stripe-bg pt-16 md:pt-24 pb-16 md:pb-8" style={{ minHeight: '820px' }}>
 
-      {/* Faint radiating circle in bg */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+      {/* Faint radiating circle in bg (Desktop) */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none hidden md:flex">
         <div className="w-[600px] h-[600px] rounded-full border border-[#3b6fff]/06 opacity-40" />
         <div className="absolute w-[400px] h-[400px] rounded-full border border-[#3b6fff]/08 opacity-30" />
         <div className="absolute w-[200px] h-[200px] rounded-full border border-[#3b6fff]/10 opacity-20" />
       </div>
 
-      <div className="container mx-auto px-8 relative h-full">
+      <div className="container mx-auto px-5 md:px-8 relative h-full">
 
         {/* Heading */}
-        <div className="pt-24 pb-8 text-center relative z-20">
+        <div className="text-center relative z-20 mb-10 md:mb-8">
           <span className="section-accent mx-auto" />
-          <h2 className="font-syne font-extrabold text-[clamp(36px,5vw,56px)] text-primary" style={{ letterSpacing: '-0.02em' }}>
+          <h2 className="font-syne font-extrabold text-[clamp(28px,5vw,56px)] text-primary" style={{ letterSpacing: '-0.02em' }}>
             Participating Nations
           </h2>
-          <p className="font-inter text-[15px] text-muted mt-3">
-            {countries.length} delegations · Global representation
+          <p className="font-inter text-[13px] md:text-[15px] text-muted mt-3">
+            {countries.length} delegations · Hover / tap to see committees
           </p>
         </div>
 
-        {/* Scatter field */}
-        <div className="relative w-full" style={{ height: '560px' }}>
+        {/* DESKTOP VIEW: Scatter field */}
+        <div className="relative w-full hidden md:block" style={{ height: '560px' }}>
           {countries.map((c, i) => {
             const pos = scatterPos[i];
             const driftClass = driftVariants[i % driftVariants.length];
@@ -96,7 +94,7 @@ export default function Scene4_Countries() {
                 onMouseLeave={() => setHovered(null)}
               >
                 {/* Capsule node */}
-                <div className="country-node flex items-center gap-2 px-4 py-2 whitespace-nowrap select-none">
+                <div className="country-node flex items-center gap-2 px-4 py-2 whitespace-nowrap select-none cursor-pointer">
                   <span className="text-[20px] leading-none">{c.flag}</span>
                   <span className="font-inter font-semibold text-[13px] text-primary" style={{ letterSpacing: '0.01em' }}>
                     {c.name}
@@ -135,7 +133,66 @@ export default function Scene4_Countries() {
           })}
         </div>
 
+        {/* MOBILE VIEW: Grid */}
+        <div className="md:hidden grid grid-cols-2 sm:grid-cols-3 gap-3 relative z-30">
+          {countries.map((c, i) => (
+            <motion.div
+              key={c.code}
+              className="relative"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: i * 0.03, duration: 0.4, ease: 'easeOut' }}
+            >
+              {/* Country pill */}
+              <button
+                onClick={() => setSelectedMobile(selectedMobile === c.code ? null : c.code)}
+                className="country-node w-full flex items-center gap-2 px-3 py-2.5 whitespace-nowrap select-none text-left"
+              >
+                <span className="text-[18px] sm:text-[20px] leading-none shrink-0">{c.flag}</span>
+                <span className="font-inter font-semibold text-[12px] sm:text-[13px] text-primary truncate" style={{ letterSpacing: '0.01em' }}>
+                  {c.name}
+                </span>
+              </button>
+
+              {/* Tooltip / dropdown */}
+              {selectedMobile === c.code && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 250, damping: 20 }}
+                  className="absolute top-[calc(100%+6px)] left-0 deep-card px-4 py-3 z-50 min-w-[170px]"
+                  style={{ pointerEvents: 'none' }}
+                >
+                  <div className="font-syne font-bold text-[12px] text-primary mb-1.5">{c.flag} {c.name}</div>
+                  <div className="font-inter text-[10px] text-muted uppercase tracking-wider mb-2">Committees</div>
+                  <div className="flex flex-col gap-1">
+                    {c.committees.map((com) => (
+                      <span
+                        key={com}
+                        className="font-inter font-semibold text-[10px] px-2 py-0.5 rounded-full"
+                        style={{
+                          background: committeeColors[com]?.bg + '22',
+                          color: committeeColors[com]?.bg,
+                          border: `1px solid ${committeeColors[com]?.bg}44`,
+                        }}
+                      >
+                        {com}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </motion.div>
+          ))}
+        </div>
+
       </div>
+
+      {/* Dismiss mobile tooltip on outside click */}
+      {selectedMobile && (
+        <div className="fixed inset-0 z-20 md:hidden" onClick={() => setSelectedMobile(null)} />
+      )}
     </section>
   );
 }

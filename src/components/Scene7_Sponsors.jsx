@@ -97,17 +97,39 @@ export default function Scene7_Sponsors() {
 
         </div>
 
-        {/* Mobile Row Fallback */}
-        <div className="md:hidden flex flex-col gap-12">
-           <div className="flex flex-col items-center gap-4">
-             <div className="font-inter text-gold uppercase tracking-[0.2em] text-[12px]">Gold Tier</div>
-             <div className="flex flex-wrap justify-center gap-4">
-                {goldLogos.map(l => (
-                  <div key={l} className="bg-[#fff8eb]/80 backdrop-blur-[16px] border border-[#c9a84c]/30 rounded-[16px] px-6 py-4"><span className="font-syne font-bold text-gold">{l}</span></div>
+        {/* Mobile / Tablet: stacked tier rows */}
+        <div className="md:hidden flex flex-col gap-10">
+          {[
+            { label: 'Gold Tier', logos: goldLogos, color: '#c9a84c', size: 'large' },
+            { label: 'Silver Tier', logos: silverLogos, color: '#96a0b4', size: 'medium' },
+            { label: 'Bronze Tier', logos: bronzeLogos, color: '#a87c60', size: 'small' },
+          ].map((tier) => (
+            <div key={tier.label} className="flex flex-col gap-4">
+              <div className="flex items-center gap-3">
+                <div className="h-[1px] flex-1 rounded-full" style={{ background: tier.color + '40' }} />
+                <span className="font-inter text-[11px] uppercase tracking-[0.2em] font-semibold" style={{ color: tier.color }}>{tier.label}</span>
+                <div className="h-[1px] flex-1 rounded-full" style={{ background: tier.color + '40' }} />
+              </div>
+              <div className="flex flex-wrap justify-center gap-3">
+                {tier.logos.map((logo) => (
+                  <motion.div
+                    key={logo}
+                    whileTap={{ scale: 0.96 }}
+                    className="glass-panel px-5 py-3 rounded-[14px] flex items-center justify-center"
+                    style={{
+                      minWidth: tier.size === 'large' ? '140px' : tier.size === 'medium' ? '110px' : '90px',
+                      borderColor: tier.color + '33',
+                      background: tier.color === '#c9a84c' ? 'rgba(255,248,235,0.80)' : 'rgba(255,255,255,0.55)',
+                    }}
+                  >
+                    <span className="font-syne font-bold text-[13px] text-center" style={{ color: tier.color === '#c9a84c' ? '#c9a84c' : '#2d3e62' }}>
+                      {logo}
+                    </span>
+                  </motion.div>
                 ))}
-             </div>
-           </div>
-           {/* Silver and Bronze rows omitted for brevity on mobile fallback */}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
