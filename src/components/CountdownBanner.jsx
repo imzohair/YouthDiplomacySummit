@@ -129,7 +129,7 @@ export default function CountdownBanner() {
 
         {/* Right: CTA */}
         <motion.a
-          href="https://forms.gle/example"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdhIlsF7XAuvD1tW1OS9gwYXLiPbXwNtth1hwLIlKGzHLScjw/viewform"
           target="_blank"
           whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(201,168,76,0.5)' }}
           whileTap={{ scale: 0.95 }}

@@ -2,109 +2,95 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 
 const awardsData = [
-  { title: "Best Delegate", desc: "Outstanding performance in committee sessions and diplomacy", rotate: -6, color: "#3b6fff", bg: "#3b6fff" },
-  { title: "High Commendation", desc: "Exceptional contribution to debate and resolution building", rotate: -3, color: "#5b9aff", bg: "#5b9aff" },
-  { title: "Verbal Mention", desc: "Notable participation and constructive engagement", rotate: 0, color: "#8ab4ff", bg: "#8ab4ff" },
-  { title: "Best Position Paper", desc: "Most comprehensive and well-researched position paper", rotate: 3, color: "#c9a84c", bg: "#c9a84c" },
-  { title: "Best Delegation", desc: "Highest combined performance across all delegates", rotate: 6, color: "#e2b83b", bg: "#e2b83b" },
+  {
+    title: "High Commendation",
+    icon: "🥈",
+    desc: "Exceptional contribution to debate and resolution building — remarkable public speaking and collaborative skills.",
+    rotate: -5,
+    bg: "#3b6fff",
+    gradient: "linear-gradient(135deg, #667eea 0%, #3b6fff 100%)",
+  },
+  {
+    title: "Best Delegate",
+    icon: "🥇",
+    desc: "Outstanding performance in committee sessions — exemplary diplomacy, research, and leadership throughout the conference.",
+    rotate: 0,
+    bg: "#c9a84c",
+    gradient: "linear-gradient(135deg, #f6d365 0%, #c9a84c 100%)",
+  },
+  {
+    title: "Special Mention",
+    icon: "🥉",
+    desc: "Notable participation and constructive engagement — unique perspectives to critical discussions.",
+    rotate: 5,
+    bg: "#8b5cf6",
+    gradient: "linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%)",
+  },
 ];
 
 export default function Scene8_Awards() {
   const [hoverIndex, setHoverIndex] = useState(null);
 
-  const containerVariants = {
-    hidden: { scale: 0.85, opacity: 0 },
-    visible: { scale: 1, opacity: 1, transition: { type: "spring", stiffness: 60, damping: 20 } }
-  };
-
   return (
     <section id="awards" className="relative w-full py-32 z-10 overflow-hidden stripe-bg">
       <div className="container mx-auto px-8 relative flex flex-col items-center">
-        
-        {/* Watermark Heading */}
         <div className="absolute top-0 center font-syne font-extrabold text-[96px] text-primary opacity-[0.04] select-none pointer-events-none tracking-tight">
           Recognition
         </div>
-
-        <h2 className="font-syne font-bold text-[48px] text-primary text-center mb-[120px] relative z-10">
+        <h2 className="font-syne font-bold text-[48px] text-primary text-center mb-[100px] relative z-10">
           Recognition
         </h2>
-
-        <motion.div 
-          className="relative w-full max-w-[1000px] h-[400px] flex justify-center items-center"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
+        <motion.div
+          className="relative w-full max-w-[900px] h-[380px] flex justify-center items-center"
+          initial={{ scale: 0.85, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true, margin: "-100px" }}
+          transition={{ type: "spring", stiffness: 60, damping: 20 }}
         >
           {awardsData.map((award, i) => {
             const isHovered = hoverIndex === i;
-            // Fan out from center (index 2 is center)
-            const xOffset = (i - 2) * 110;
-            // Center is top z-index, edges are lower z-index
-            const baseZIndex = 20 - Math.abs(i - 2) * 5;
-
+            const xOffset = (i - 1) * 140;
+            const baseZIndex = 20 - Math.abs(i - 1) * 5;
             return (
               <motion.div
                 key={i}
-              className="absolute w-[220px] h-[340px] rounded-[24px] cursor-pointer overflow-hidden"
+                className="absolute w-[230px] h-[340px] rounded-[24px] cursor-pointer overflow-hidden"
                 style={{
                   zIndex: isHovered ? 50 : baseZIndex,
-                  originY: 0.8,
-                  background: 'rgba(255,255,255,0.72)',
+                  originY: 0.85,
+                  background: 'rgba(255,255,255,0.75)',
                   backdropFilter: 'blur(20px)',
                   border: '1px solid rgba(255,255,255,0.90)',
                   boxShadow: isHovered
-                    ? `0 32px 80px rgba(${award.bg === '#c9a84c' || award.bg === '#e2b83b' ? '201,168,76' : '59,111,255'},0.30), 0 2px 0 rgba(255,255,255,1) inset`
-                    : `0 ${8 + Math.abs(i-2)*4}px ${24 + Math.abs(i-2)*8}px rgba(30,50,100,0.10), 0 2px 0 rgba(255,255,255,0.95) inset`,
+                    ? `0 32px 80px ${award.bg}55, 0 2px 0 rgba(255,255,255,1) inset`
+                    : `0 ${8 + Math.abs(i-1)*6}px ${24 + Math.abs(i-1)*10}px rgba(30,50,100,0.10), 0 2px 0 rgba(255,255,255,0.95) inset`,
                 }}
-                initial={{ 
-                  x: xOffset, 
-                  y: Math.abs(i - 2) * 15, // push edges slightly down
-                  rotate: award.rotate 
-                }}
-                animate={{ 
-                  x: xOffset, 
-                  y: isHovered ? -30 : Math.abs(i - 2) * 15,
-                  rotate: isHovered ? 0 : award.rotate,
-                  scale: isHovered ? 1.08 : 1
-                }}
+                initial={{ x: xOffset, y: Math.abs(i-1)*18, rotate: award.rotate }}
+                animate={{ x: xOffset, y: isHovered ? -30 : Math.abs(i-1)*18, rotate: isHovered ? 0 : award.rotate, scale: isHovered ? 1.08 : 1 }}
                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
                 onMouseEnter={() => setHoverIndex(i)}
                 onMouseLeave={() => setHoverIndex(null)}
               >
-                {/* Colored Top Accent Zone */}
-                <div 
-                  className="w-full h-[80px] flex items-center justify-center px-4 text-center rounded-t-[24px]"
-                  style={{ background: award.bg }}
-                >
-                  <h3 className="font-syne font-bold text-[15px] text-white leading-tight mt-2">
-                    {award.title}
-                  </h3>
+                <div className="w-full h-[90px] flex flex-col items-center justify-center px-4 text-center rounded-t-[24px]" style={{ background: award.gradient }}>
+                  <span className="text-[28px] mb-1">{award.icon}</span>
+                  <h3 className="font-syne font-bold text-[14px] text-white leading-tight">{award.title}</h3>
                 </div>
-
-                {/* Content Area */}
-                <div className="p-6 pt-6 flex flex-col items-center text-center relative h-[260px]" style={{ background: 'rgba(255,255,255,0.85)' }}>
-                  <p className="font-inter font-light text-[13px] text-muted leading-relaxed">
-                    {award.desc}
-                  </p>
-                  
-                  {/* Yellow dot on hover - matches screenshot exactly */}
+                <div className="p-6 pt-5 flex flex-col items-center text-center relative h-[250px]" style={{ background: 'rgba(255,255,255,0.88)' }}>
+                  <p className="font-inter font-light text-[12px] text-muted leading-relaxed">{award.desc}</p>
                   {isHovered && (
-                    <motion.div 
+                    <motion.div
                       key="dot"
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      className="absolute bottom-6 w-[8px] h-[8px] rounded-full bg-[#c9a84c] ring-4 ring-[#c9a84c]/20"
+                      className="absolute bottom-6 w-[8px] h-[8px] rounded-full ring-4"
+                      style={{ background: award.bg }}
                     />
                   )}
                 </div>
-
               </motion.div>
             );
           })}
         </motion.div>
-
       </div>
     </section>
   );

@@ -390,7 +390,7 @@ export default function Scene1_Hero() {
             className="flex items-center gap-4"
           >
             <motion.a
-              href="https://forms.gle/example" target="_blank"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdhIlsF7XAuvD1tW1OS9gwYXLiPbXwNtth1hwLIlKGzHLScjw/viewform" target="_blank"
               whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(59,111,255,0.4)" }}
               whileTap={{ scale: 0.95 }}
               className="bg-gradient-to-br from-[#3b6fff] to-[#5b8aff] text-white rounded-full px-9 py-[14px] font-inter font-semibold text-[15px] hover-trigger transition-shadow duration-300 inline-flex shrink-0"

@@ -107,7 +107,7 @@ export default function Navbar({ show }) {
 
           {/* RIGHT: Register */}
           <div className="flex justify-end">
-            <MagnetButton onClick={() => window.open('https://forms.gle/example', '_blank')}>
+            <MagnetButton onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSdhIlsF7XAuvD1tW1OS9gwYXLiPbXwNtth1hwLIlKGzHLScjw/viewform', '_blank')}>
               Register Now
             </MagnetButton>
           </div>

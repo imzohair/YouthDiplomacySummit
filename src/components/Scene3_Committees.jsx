@@ -2,18 +2,46 @@ import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-mo
 import { useState, useRef } from 'react';
 
 const committeesData = [
-  { id: 'unga',    acronym: 'UNGA',     name: 'General Assembly', topic: 'Global Disarmament',    top: '10%', left: '5%',  radius: '28px 16px 32px 20px' },
-  { id: 'unsc',    acronym: 'UNSC',     name: 'Security Council', topic: 'Cyber Warfare',          top: '40%', left: '25%', radius: '16px 32px 20px 28px' },
-  { id: 'hrc',     acronym: 'UNHRC',    name: 'Human Rights',     topic: 'Refugee Protection',    top: '5%',  left: '45%', radius: '32px 20px 28px 16px' },
-  { id: 'unep',    acronym: 'UNEP',     name: 'Environment',      topic: 'Climate Reparations',   top: '55%', left: '60%', radius: '20px 28px 16px 32px' },
-  { id: 'who',     acronym: 'WHO',      name: 'World Health',     topic: 'Pandemic Response',     top: '20%', left: '75%', radius: '28px 32px 20px 16px' },
-  { id: 'unicef',  acronym: 'UNICEF',   name: 'Childrens Fund',   topic: 'Education Access',      top: '80%', left: '10%', radius: '16px 20px 32px 28px' },
-  { id: 'imf',     acronym: 'IMF',      name: 'Monetary Fund',    topic: 'Sovereign Debt Crisis', top: '85%', left: '40%', radius: '32px 16px 28px 20px' },
-  { id: 'interpol',acronym: 'INTERPOL', name: 'Intl Police',      topic: 'Transnational Crime',   top: '75%', left: '80%', radius: '20px 16px 28px 32px' },
+  {
+    id: 'disec',
+    acronym: 'UNGA-DISEC',
+    name: 'Disarmament & International Security',
+    topic: 'Reducing Global Armed Conflict & Nuclear Risks',
+    agenda: 'Delegates will tackle the escalating threat of nuclear proliferation and state-sponsored armed conflict, forging consensus on disarmament frameworks.',
+    top: '8%', left: '5%', radius: '28px 16px 32px 20px',
+    color: '#3b6fff',
+  },
+  {
+    id: 'unhrc',
+    acronym: 'UNHRC',
+    name: 'Human Rights Council',
+    topic: 'Protection of Refugees & Human Rights in Conflict Zones',
+    agenda: 'Addressing the global refugee crisis and enforcing international human rights law in active conflict regions.',
+    top: '10%', left: '55%', radius: '16px 32px 20px 28px',
+    color: '#8b5cf6',
+  },
+  {
+    id: 'ecosoc',
+    acronym: 'ECOSOC',
+    name: 'Economic & Social Council',
+    topic: 'Achieving SDGs in Developing Nations',
+    agenda: 'Driving progress on Sustainable Development Goals, focusing on poverty alleviation, education, and economic growth in developing nations.',
+    top: '52%', left: '15%', radius: '32px 20px 28px 16px',
+    color: '#06b6d4',
+  },
+  {
+    id: 'who',
+    acronym: 'WHO',
+    name: 'World Health Organization',
+    topic: 'Global Health Preparedness Post-Pandemic',
+    agenda: 'Strengthening international health systems, pandemic response protocols, and ensuring equitable vaccine distribution globally.',
+    top: '55%', left: '60%', radius: '20px 28px 16px 32px',
+    color: '#10b981',
+  },
 ];
 
 // Network line pairs (indices)
-const networkEdges = [[0,1],[1,2],[2,4],[3,4],[1,5],[3,6],[4,7],[0,2],[6,7]];
+const networkEdges = [[0, 1], [0, 2], [1, 3], [2, 3], [0, 3], [1, 2]];
 
 // 3D Tilt card wrapper
 function TiltCard({ children, className, style, onClick, layoutId, whileHover, transition }) {
@@ -50,7 +78,6 @@ function TiltCard({ children, className, style, onClick, layoutId, whileHover, t
 export default function Scene3_Committees() {
   const [expandedId, setExpandedId] = useState(null);
 
-  // Convert % strings to numbers for SVG line drawing
   const getCoords = (c) => ({
     x: parseFloat(c.left),
     y: parseFloat(c.top),
@@ -58,7 +85,7 @@ export default function Scene3_Committees() {
 
   const containerVariants = {
     hidden: {},
-    visible: { transition: { staggerChildren: 0.08 } }
+    visible: { transition: { staggerChildren: 0.12 } }
   };
   const itemVariants = {
     hidden: { opacity: 0, scale: 0.8 },
@@ -90,9 +117,9 @@ export default function Scene3_Committees() {
             return (
               <motion.line
                 key={idx}
-                x1={`${a.x}%`} y1={`${a.y}%`}
-                x2={`${b.x}%`} y2={`${b.y}%`}
-                stroke="rgba(59,111,255,0.12)"
+                x1={`${a.x + 10}%`} y1={`${a.y + 5}%`}
+                x2={`${b.x + 10}%`} y2={`${b.y + 5}%`}
+                stroke="rgba(59,111,255,0.14)"
                 strokeWidth="1"
                 strokeDasharray="5 8"
                 initial={{ pathLength: 0, opacity: 0 }}
@@ -106,7 +133,7 @@ export default function Scene3_Committees() {
 
         {/* Scattered Committee Cards */}
         <motion.div
-          className="relative w-full h-[700px] flex md:block flex-col gap-6 md:gap-0 mt-[40px]"
+          className="relative w-full h-[720px] flex md:block flex-col gap-6 md:gap-0 mt-[40px]"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -117,13 +144,14 @@ export default function Scene3_Committees() {
               key={c.id}
               layoutId={`committee-${c.id}`}
               variants={itemVariants}
-              className={`md:absolute w-full md:w-[240px] p-6 cursor-pointer overflow-hidden group hover-trigger deep-card ${i % 3 === 0 ? 'float-a' : i % 3 === 1 ? 'float-b' : 'float-c'}`}
+              className={`md:absolute w-full md:w-[260px] p-6 cursor-pointer overflow-hidden group hover-trigger deep-card ${i % 3 === 0 ? 'float-a' : i % 3 === 1 ? 'float-b' : 'float-c'}`}
               style={{
                 top: c.top,
                 left: c.left,
                 borderRadius: c.radius,
                 zIndex: expandedId === c.id ? 50 : 15,
                 animationDelay: `${(i * 0.8) % 5}s`,
+                borderTop: `2px solid ${c.color}44`,
               }}
               onClick={() => setExpandedId(expandedId === c.id ? null : c.id)}
               whileHover={{
@@ -132,20 +160,32 @@ export default function Scene3_Committees() {
               }}
               transition={{ type: 'spring', stiffness: 80, damping: 20 }}
             >
+              {/* Color accent bar */}
+              <div
+                className="absolute top-0 left-0 w-full h-[3px] rounded-t-[inherit]"
+                style={{ background: `linear-gradient(90deg, ${c.color}, transparent)` }}
+              />
+
               {/* Acronym watermark */}
-              <div className="absolute top-[-10px] right-[-10px] font-syne font-extrabold text-[52px] text-accent opacity-10 pointer-events-none select-none">
-                {c.acronym}
+              <div className="absolute top-[-10px] right-[-10px] font-syne font-extrabold text-[42px] opacity-10 pointer-events-none select-none" style={{ color: c.color }}>
+                {c.acronym.split('-')[0]}
               </div>
 
               {/* Glow spot */}
               <div className="absolute inset-0 rounded-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{ background: 'radial-gradient(circle at 50% 0%, rgba(59,111,255,0.08), transparent 70%)' }}
+                style={{ background: `radial-gradient(circle at 50% 0%, ${c.color}12, transparent 70%)` }}
               />
 
-              <motion.div layoutId={`title-${c.id}`} className="font-syne font-bold text-[16px] text-primary mt-2 relative z-10" style={{ letterSpacing: '0.01em' }}>
+              {/* Committee badge */}
+              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-inter font-bold tracking-wider uppercase mb-3 relative z-10"
+                style={{ background: `${c.color}18`, color: c.color, border: `1px solid ${c.color}33` }}>
+                {c.acronym}
+              </div>
+
+              <motion.div layoutId={`title-${c.id}`} className="font-syne font-bold text-[15px] text-primary mt-1 relative z-10" style={{ letterSpacing: '0.01em' }}>
                 {c.name}
               </motion.div>
-              <motion.div layoutId={`topic-${c.id}`} className="font-inter font-light text-[13px] text-muted mt-1 relative z-10">
+              <motion.div layoutId={`topic-${c.id}`} className="font-inter font-light text-[12px] text-muted mt-1.5 relative z-10 leading-snug">
                 {c.topic}
               </motion.div>
 
@@ -158,9 +198,9 @@ export default function Scene3_Committees() {
                     className="mt-4 pt-4 border-t border-accent/10 relative z-10"
                   >
                     <p className="font-inter font-light text-[12px] text-muted leading-relaxed mb-3">
-                      This committee will serve as the premier forum for debating {c.topic.toLowerCase()}, requiring delegates to forge consensus amidst severe ideological divides.
+                      {c.agenda}
                     </p>
-                    <div className="font-inter font-medium text-[11px] text-accent tracking-wider uppercase">
+                    <div className="font-inter font-medium text-[11px] tracking-wider uppercase" style={{ color: c.color }}>
                       Chair: TBA
                     </div>
                   </motion.div>
@@ -168,7 +208,7 @@ export default function Scene3_Committees() {
               </AnimatePresence>
 
               {!expandedId && (
-                <div className="mt-4 font-inter font-medium text-[12px] text-accent flex items-center gap-1 group-hover:gap-2 transition-all relative z-10">
+                <div className="mt-4 font-inter font-medium text-[12px] flex items-center gap-1 group-hover:gap-2 transition-all relative z-10" style={{ color: c.color }}>
                   Explore <span className="transform transition-transform text-[14px]">→</span>
                 </div>
               )}

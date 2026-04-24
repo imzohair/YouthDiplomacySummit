@@ -1,49 +1,56 @@
 import { motion } from 'framer-motion';
 import { useState, useMemo } from 'react';
 
+// Committees from the event
+const COMMITTEES = ['UNGA-DISEC', 'UNHRC', 'ECOSOC', 'WHO'];
+
+// 20 countries from the image, each assigned to 1–2 committees
 const countries = [
-  { code: 'in',  name: 'India',        flag: '🇮🇳' },
-  { code: 'us',  name: 'USA',          flag: '🇺🇸' },
-  { code: 'gb',  name: 'United Kingdom', flag: '🇬🇧' },
-  { code: 'fr',  name: 'France',       flag: '🇫🇷' },
-  { code: 'de',  name: 'Germany',      flag: '🇩🇪' },
-  { code: 'ru',  name: 'Russia',       flag: '🇷🇺' },
-  { code: 'cn',  name: 'China',        flag: '🇨🇳' },
-  { code: 'br',  name: 'Brazil',       flag: '🇧🇷' },
-  { code: 'jp',  name: 'Japan',        flag: '🇯🇵' },
-  { code: 'za',  name: 'South Africa', flag: '🇿🇦' },
-  { code: 'au',  name: 'Australia',    flag: '🇦🇺' },
-  { code: 'ca',  name: 'Canada',       flag: '🇨🇦' },
-  { code: 'ae',  name: 'UAE',          flag: '🇦🇪' },
-  { code: 'il',  name: 'Israel',       flag: '🇮🇱' },
-  { code: 'pk',  name: 'Pakistan',     flag: '🇵🇰' },
-  { code: 'sa',  name: 'Saudi Arabia', flag: '🇸🇦' },
-  { code: 'eg',  name: 'Egypt',        flag: '🇪🇬' },
-  { code: 'ng',  name: 'Nigeria',      flag: '🇳🇬' },
-  { code: 'mx',  name: 'Mexico',       flag: '🇲🇽' },
-  { code: 'ar',  name: 'Argentina',    flag: '🇦🇷' },
-  { code: 'kr',  name: 'South Korea',  flag: '🇰🇷' },
-  { code: 'tr',  name: 'Turkey',       flag: '🇹🇷' },
-  { code: 'it',  name: 'Italy',        flag: '🇮🇹' },
-  { code: 'id',  name: 'Indonesia',    flag: '🇮🇩' },
+  { code: 'us',  name: 'United States',  flag: '🇺🇸', committees: ['UNGA-DISEC', 'WHO'] },
+  { code: 'cn',  name: 'China',          flag: '🇨🇳', committees: ['UNGA-DISEC', 'ECOSOC'] },
+  { code: 'de',  name: 'Germany',        flag: '🇩🇪', committees: ['ECOSOC', 'WHO'] },
+  { code: 'in',  name: 'India',          flag: '🇮🇳', committees: ['UNHRC', 'ECOSOC'] },
+  { code: 'jp',  name: 'Japan',          flag: '🇯🇵', committees: ['UNGA-DISEC', 'WHO'] },
+  { code: 'gb',  name: 'United Kingdom', flag: '🇬🇧', committees: ['UNGA-DISEC', 'UNHRC'] },
+  { code: 'fr',  name: 'France',         flag: '🇫🇷', committees: ['UNHRC', 'WHO'] },
+  { code: 'it',  name: 'Italy',          flag: '🇮🇹', committees: ['ECOSOC', 'UNHRC'] },
+  { code: 'ru',  name: 'Russia',         flag: '🇷🇺', committees: ['UNGA-DISEC', 'ECOSOC'] },
+  { code: 'ca',  name: 'Canada',         flag: '🇨🇦', committees: ['UNHRC', 'WHO'] },
+  { code: 'br',  name: 'Brazil',         flag: '🇧🇷', committees: ['ECOSOC', 'UNHRC'] },
+  { code: 'es',  name: 'Spain',          flag: '🇪🇸', committees: ['ECOSOC', 'WHO'] },
+  { code: 'mx',  name: 'Mexico',         flag: '🇲🇽', committees: ['UNHRC', 'ECOSOC'] },
+  { code: 'au',  name: 'Australia',      flag: '🇦🇺', committees: ['UNGA-DISEC', 'WHO'] },
+  { code: 'kr',  name: 'South Korea',    flag: '🇰🇷', committees: ['UNGA-DISEC', 'ECOSOC'] },
+  { code: 'tr',  name: 'Turkey',         flag: '🇹🇷', committees: ['UNHRC', 'ECOSOC'] },
+  { code: 'id',  name: 'Indonesia',      flag: '🇮🇩', committees: ['ECOSOC', 'WHO'] },
+  { code: 'nl',  name: 'Netherlands',    flag: '🇳🇱', committees: ['UNHRC', 'WHO'] },
+  { code: 'sa',  name: 'Saudi Arabia',   flag: '🇸🇦', committees: ['UNGA-DISEC', 'UNHRC'] },
+  { code: 'pl',  name: 'Poland',         flag: '🇵🇱', committees: ['UNGA-DISEC', 'ECOSOC'] },
 ];
 
 // Deterministic scatter positions seeded per index
 const scatterPos = [
-  { x: 4,  y: 8  }, { x: 22, y: 3  }, { x: 45, y: 12 }, { x: 68, y: 5  }, { x: 82, y: 14 },
-  { x: 10, y: 30 }, { x: 33, y: 25 }, { x: 56, y: 28 }, { x: 76, y: 32 }, { x: 90, y: 22 },
-  { x: 2,  y: 52 }, { x: 20, y: 48 }, { x: 43, y: 55 }, { x: 62, y: 45 }, { x: 80, y: 58 },
-  { x: 8,  y: 72 }, { x: 28, y: 68 }, { x: 50, y: 75 }, { x: 70, y: 65 }, { x: 88, y: 72 },
-  { x: 15, y: 88 }, { x: 37, y: 84 }, { x: 60, y: 90 }, { x: 82, y: 86 },
+  { x: 4,  y: 6  }, { x: 22, y: 2  }, { x: 45, y: 10 }, { x: 68, y: 4  }, { x: 83, y: 12 },
+  { x: 10, y: 28 }, { x: 33, y: 23 }, { x: 56, y: 26 }, { x: 76, y: 30 }, { x: 90, y: 20 },
+  { x: 2,  y: 50 }, { x: 20, y: 46 }, { x: 43, y: 53 }, { x: 62, y: 43 }, { x: 80, y: 56 },
+  { x: 8,  y: 70 }, { x: 28, y: 66 }, { x: 50, y: 73 }, { x: 70, y: 63 }, { x: 88, y: 70 },
 ];
 
 const driftVariants = ['drift-a', 'drift-b', 'float-a', 'float-b', 'float-c'];
+
+// Committee badge colors
+const committeeColors = {
+  'UNGA-DISEC': { bg: '#3b6fff', text: '#fff' },
+  'UNHRC':      { bg: '#8b5cf6', text: '#fff' },
+  'ECOSOC':     { bg: '#06b6d4', text: '#fff' },
+  'WHO':        { bg: '#10b981', text: '#fff' },
+};
 
 export default function Scene4_Countries() {
   const [hovered, setHovered] = useState(null);
 
   return (
-    <section id="countries" className="relative w-full z-10 overflow-hidden stripe-bg" style={{ minHeight: '780px' }}>
+    <section id="countries" className="relative w-full z-10 overflow-hidden stripe-bg" style={{ minHeight: '820px' }}>
 
       {/* Faint radiating circle in bg */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -66,11 +73,10 @@ export default function Scene4_Countries() {
         </div>
 
         {/* Scatter field */}
-        <div className="relative w-full" style={{ height: '520px' }}>
+        <div className="relative w-full" style={{ height: '560px' }}>
           {countries.map((c, i) => {
             const pos = scatterPos[i];
             const driftClass = driftVariants[i % driftVariants.length];
-            // stagger the animation-delay so they don't all sync
             const delay = `${(i * 0.7) % 5}s`;
             return (
               <motion.div
@@ -97,17 +103,31 @@ export default function Scene4_Countries() {
                   </span>
                 </div>
 
-                {/* Tooltip on hover */}
+                {/* Tooltip on hover — shows committees */}
                 {hovered === c.code && (
                   <motion.div
                     initial={{ opacity: 0, y: 8, scale: 0.93 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ type: 'spring', stiffness: 200, damping: 18 }}
-                    className="absolute top-[calc(100%+8px)] left-1/2 -translate-x-1/2 deep-card px-4 py-3 pointer-events-none z-50 text-center min-w-[140px]"
+                    className="absolute top-[calc(100%+8px)] left-1/2 -translate-x-1/2 deep-card px-4 py-3 pointer-events-none z-50 text-center min-w-[170px]"
                   >
-                    <div className="font-syne font-bold text-[13px] text-primary">{c.name}</div>
-                    <div className="font-inter text-[11px] text-muted mt-0.5">5 Delegates</div>
-                    <div className="font-inter text-[11px] text-accent mt-1">UNHRC</div>
+                    <div className="font-syne font-bold text-[13px] text-primary mb-2">{c.name}</div>
+                    <div className="font-inter text-[10px] text-muted uppercase tracking-wider mb-2">Assigned Committees</div>
+                    <div className="flex flex-col gap-1">
+                      {c.committees.map((com) => (
+                        <span
+                          key={com}
+                          className="font-inter font-semibold text-[11px] px-2 py-0.5 rounded-full"
+                          style={{
+                            background: committeeColors[com]?.bg + '22',
+                            color: committeeColors[com]?.bg,
+                            border: `1px solid ${committeeColors[com]?.bg}44`,
+                          }}
+                        >
+                          {com}
+                        </span>
+                      ))}
+                    </div>
                   </motion.div>
                 )}
               </motion.div>

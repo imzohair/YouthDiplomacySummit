@@ -58,7 +58,19 @@ export default function Scene9_CTA() {
   });
 
   return (
-    <section className="relative w-full h-screen min-h-[700px] flex flex-col pt-20" style={{ background: 'linear-gradient(160deg, #0d1526 0%, #1a2a5e 60%, #0d1526 100%)' }}>
+    <section className="relative w-full h-screen min-h-[700px] flex flex-col pt-20"
+      style={{
+        backgroundImage: 'url(/un-hall-bg.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center top',
+      }}
+    >
+      {/* Dark overlay to dim the image and unify with site theme */}
+      <div className="absolute inset-0" style={{ background: 'rgba(5, 12, 35, 0.82)' }} />
+      {/* Subtle blue gradient tint on top */}
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, rgba(13,21,38,0.5) 0%, rgba(26,42,94,0.4) 60%, rgba(13,21,38,0.5) 100%)' }} />
+      {/* Vignette */}
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%)' }} />
       
       {/* Star field */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -118,7 +130,7 @@ export default function Scene9_CTA() {
            viewport={{ once: true }}
            className="flex flex-col items-center gap-8"
         >
-           <MagnetButton onClick={() => window.open('https://forms.gle/example', '_blank')}>
+           <MagnetButton onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSdhIlsF7XAuvD1tW1OS9gwYXLiPbXwNtth1hwLIlKGzHLScjw/viewform', '_blank')}>
              Register Now
            </MagnetButton>
            
