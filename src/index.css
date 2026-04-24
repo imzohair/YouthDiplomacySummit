@@ -127,8 +127,6 @@
 
   /* Prevent all children from causing overflow */
   * { box-sizing: border-box; }
-
-  section, div { max-width: 100%; }
 }
 
 /* ═══════════════════════════════════════════════════════
