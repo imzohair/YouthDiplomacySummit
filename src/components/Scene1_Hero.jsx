@@ -320,9 +320,8 @@ export default function Scene1_Hero() {
     <section ref={containerRef} id="home" className="relative w-full min-h-screen pt-[100px] md:pt-[120px] flex items-center pb-12">
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
         <motion.div 
-          style={{ y: bgParallax }}
+          style={{ y: bgParallax, background: 'radial-gradient(ellipse, rgba(91,138,255,0.15), transparent)' }}
           className="absolute right-0 top-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full filter blur-[100px]"
-          style={{ background: 'radial-gradient(ellipse, rgba(91,138,255,0.15), transparent)' }}
         />
       </div>
       

@@ -10,12 +10,14 @@
   },
   "dependencies": {
     "clsx": "^2.0.0",
+    "firebase": "^12.12.1",
     "framer-motion": "^10.16.4",
     "lenis": "^1.0.42",
     "lucide-react": "^0.292.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-intersection-observer": "^9.5.2",
+    "react-router-dom": "^7.14.2",
     "tailwind-merge": "^2.0.0"
   },
   "devDependencies": {

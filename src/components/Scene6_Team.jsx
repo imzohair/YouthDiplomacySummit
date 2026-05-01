@@ -2,14 +2,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 
 const team = [
-  { id: 1, name: 'Ayesha Khan', role: 'Secretary General', dept: 'Secretariat', top: '15%', left: '20%' },
-  { id: 2, name: 'Rahul Sharma', role: 'Director General', dept: 'Secretariat', top: '25%', left: '45%' },
-  { id: 3, name: 'Zoya Ahmed', role: 'USG Delegate Affairs', dept: 'Delegate Affairs', top: '50%', left: '15%' },
-  { id: 4, name: 'Omar Syed', role: 'USG Operations', dept: 'Logistics', top: '65%', left: '35%' },
-  { id: 5, name: 'Fatima Ali', role: 'USG Public Relations', dept: 'Media', top: '45%', left: '65%' },
-  { id: 6, name: 'Karan Singh', role: 'Head of Tech', dept: 'IT', top: '20%', left: '75%' },
-  { id: 7, name: 'Sara Malik', role: 'Head of Finance', dept: 'Finance', top: '80%', left: '55%' },
-  { id: 8, name: 'Bilal Hassan', role: 'USG Committees', dept: 'Secretariat', top: '75%', left: '25%' }
+  { id: 1, name: 'SHAIK AYAN HYDER', role: 'PRESIDENT', dept: 'Secretariat', photo: '/organizers/1.jpg', top: '14%', left: '16%' },
+  { id: 2, name: 'QURESHI HAFSA', role: 'VICE PRESIDENT', dept: 'Delegate Affairs', photo: '/organizers/2.jpg', top: '22%', left: '44%' },
+  { id: 3, name: 'SHAIK ADNAN HYDER', role: 'GENERAL SECRETARY', dept: 'Logistics', photo: '/organizers/3.jpg', top: '44%', left: '72%' },
+  { id: 4, name: 'MIRZA ZOHAIR ALI', role: 'WEB MASTER', dept: 'IT', photo: '/organizers/4.jpg', top: '66%', left: '26%' },
+  { id: 5, name: 'MOHD ADEEB', role: 'TREASURER', dept: 'Finance', photo: '/organizers/5.jpg', top: '72%', left: '58%' }
 ];
 
 const deptColors = {
@@ -23,10 +20,9 @@ const deptColors = {
 
 export default function Scene6_Team() {
   const [hoveredNode, setHoveredNode] = useState(null);
+  const [broken, setBroken] = useState({});
 
-  const getInitials = (name) => {
-    return name.split(' ').map(n => n[0]).join('');
-  };
+  const getInitials = (name) => name.split(' ').map((n) => n[0]).join('');
 
   return (
     <section id="team" className="relative w-full py-16 md:py-24 z-10 overflow-hidden min-h-[800px] hatch-bg">
@@ -60,9 +56,21 @@ export default function Scene6_Team() {
             >
               {/* Avatar circle */}
               <div className={`w-[80px] h-[80px] rounded-full flex items-center justify-center relative overflow-visible cursor-pointer transition-all duration-300 ${hoveredNode === member.id ? 'bg-[#f1f4ff] shadow-[0_8px_32px_rgba(59,111,255,0.2)]' : 'bg-[#f1f4ff] shadow-sm'}`}>
-                <span className="font-syne font-bold text-[20px] text-[#3b6fff] tracking-wider">
-                  {getInitials(member.name)}
-                </span>
+                <div className="w-[72px] h-[72px] rounded-full overflow-hidden border-2 border-white shadow-md">
+                  {broken[member.id] ? (
+                    <div className="w-full h-full bg-[#e8f0ff] text-[#3b6fe8] flex items-center justify-center font-syne font-bold text-[14px] tracking-wide">
+                      {getInitials(member.name)}
+                    </div>
+                  ) : (
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-[center_22%]"
+                      loading="lazy"
+                      onError={() => setBroken((prev) => ({ ...prev, [member.id]: true }))}
+                    />
+                  )}
+                </div>
                 
                 {/* Yellow dot on hover */}
                 <AnimatePresence>
@@ -116,13 +124,20 @@ export default function Scene6_Team() {
                 {/* Card */}
                 <div className="w-full glass-panel p-4 flex flex-col items-center gap-3">
                   {/* Avatar */}
-                  <div
-                    className="w-[56px] h-[56px] rounded-full flex items-center justify-center"
-                    style={{ background: color + '18', border: `2px solid ${color}33` }}
-                  >
-                    <span className="font-syne font-bold text-[18px]" style={{ color }}>
-                      {getInitials(member.name)}
-                    </span>
+                  <div className="w-[56px] h-[56px] rounded-full overflow-hidden border-2 border-white shadow-md">
+                    {broken[member.id] ? (
+                      <div className="w-full h-full bg-[#e8f0ff] text-[#3b6fe8] flex items-center justify-center font-syne font-bold text-[12px] tracking-wide">
+                        {getInitials(member.name)}
+                      </div>
+                    ) : (
+                      <img
+                        src={member.photo}
+                        alt={member.name}
+                        className="w-full h-full object-cover object-[center_20%]"
+                        loading="lazy"
+                        onError={() => setBroken((prev) => ({ ...prev, [member.id]: true }))}
+                      />
+                    )}
                   </div>
 
                   {/* Info */}

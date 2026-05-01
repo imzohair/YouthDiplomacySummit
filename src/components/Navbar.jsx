@@ -5,7 +5,7 @@ import NSSLogo from './NSSLogo';
 const REG_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdhIlsF7XAuvD1tW1OS9gwYXLiPbXwNtth1hwLIlKGzHLScjw/viewform';
 const links = ['Committees', 'Agenda', 'Countries', 'Team', 'Sponsors'];
 
-export default function Navbar({ show }) {
+export default function Navbar({ show, onOpenDashboard }) {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,6 +73,12 @@ export default function Navbar({ show }) {
                   </a>
                 );
               })}
+              <button
+                onClick={onOpenDashboard}
+                className="nav-link hover-trigger font-semibold"
+              >
+                Committee Dashboard
+              </button>
             </div>
 
             {/* RIGHT: Register (desktop) + Hamburger (mobile) */}
@@ -144,6 +150,15 @@ export default function Navbar({ show }) {
                   {link}
                 </motion.a>
               ))}
+              <motion.button
+                onClick={() => { setMenuOpen(false); onOpenDashboard(); }}
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: links.length * 0.05 }}
+                className="px-4 py-3 text-left rounded-[14px] font-inter font-semibold text-[15px] text-primary hover:bg-black/04 transition-colors"
+              >
+                Committee Dashboard
+              </motion.button>
               <div className="h-[1px] bg-black/06 mx-2 my-2" />
               <motion.a
                 href={REG_URL}
