@@ -9,6 +9,36 @@ const SCORE_NATIONS = [
   'Australia', 'Brazil', 'Spain', 'Mexico', 'South Korea', 'Saudi Arabia', 'Indonesia', 'Netherlands', 'Turkey', 'Poland'
 ];
 
+const normalizeScoreValue = (value) => {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return 0;
+  return Math.max(0, Math.min(200, parsed));
+};
+
+const normalizeScoreboardData = (data = {}) => {
+  const base = getDefaultCommitteeScoreboard();
+  const incomingScores = data?.scores || {};
+  const mergedScores = { ...base.scores };
+
+  for (const nation of SCORE_NATIONS) {
+    const row = incomingScores[nation];
+    if (row && typeof row === 'object') {
+      mergedScores[nation] = {
+        score: normalizeScoreValue(row.score),
+        rank: 0,
+        badge: typeof row.badge === 'string' ? row.badge : ''
+      };
+    }
+  }
+
+  return {
+    ...base,
+    ...data,
+    scores: mergedScores,
+    visible: Boolean(data?.visible)
+  };
+};
+
 const getDefaultCommitteeScoreboard = () => ({
   scores: SCORE_NATIONS.reduce((acc, nation) => {
     acc[nation] = { score: 0, rank: 0, badge: '' };
@@ -286,12 +316,12 @@ export const subscribeToScoreboard = (committee, callback) => {
       callback: () => callback(localScoreboards[committeeKey])
     };
     listeners.scoreboards.push(listener);
-    callback(localScoreboards[committeeKey]);
+    callback(normalizeScoreboardData(localScoreboards[committeeKey]));
 
     const handleStorage = (event) => {
       if (event.key !== MOCK_DB_STORAGE_KEY) return;
       syncMockStateFromStorage();
-      callback(localScoreboards[committeeKey] || getDefaultCommitteeScoreboard());
+      callback(normalizeScoreboardData(localScoreboards[committeeKey] || getDefaultCommitteeScoreboard()));
     };
 
     window.addEventListener('storage', handleStorage);
@@ -303,11 +333,10 @@ export const subscribeToScoreboard = (committee, callback) => {
 
   return onSnapshot(doc(db, 'scoreboards', committeeKey), async (docSnap) => {
     if (!docSnap.exists()) {
-      const fallback = getDefaultCommitteeScoreboard();
-      callback(fallback);
+      callback(getDefaultCommitteeScoreboard());
       return;
     }
-    callback(docSnap.data());
+    callback(normalizeScoreboardData(docSnap.data()));
   });
 };
 
@@ -316,10 +345,14 @@ export const updateScoreboard = async (committee, partial) => {
 
   if (USE_LOCAL_MOCK) {
     syncMockStateFromStorage();
-    const current = localScoreboards[committeeKey] || getDefaultCommitteeScoreboard();
+    const current = normalizeScoreboardData(localScoreboards[committeeKey] || getDefaultCommitteeScoreboard());
+    const nextScores = partial?.scores
+      ? normalizeScoreboardData({ scores: partial.scores }).scores
+      : current.scores;
     localScoreboards[committeeKey] = {
       ...current,
       ...partial,
+      scores: nextScores,
       lastUpdated: new Date().toISOString()
     };
     persistMockState();
@@ -347,7 +380,9 @@ export const updateScoreboardNation = async (committee, nation, updates) => {
     if (!localScoreboards[committeeKey].scores) localScoreboards[committeeKey].scores = {};
     localScoreboards[committeeKey].scores[nation] = {
       ...(localScoreboards[committeeKey].scores[nation] || { score: 0, rank: 0, badge: '' }),
-      ...updates
+      ...updates,
+      score: normalizeScoreValue(updates?.score),
+      rank: 0
     };
     localScoreboards[committeeKey].lastUpdated = new Date().toISOString();
     persistMockState();

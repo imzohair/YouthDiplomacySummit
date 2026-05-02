@@ -63,7 +63,7 @@ export default function ScoreboardSection({ committee, session }) {
   }, [scoreboard]);
 
   const top3 = rows.slice(0, 3);
-  const maxScore = Math.max(100, ...rows.map((r) => r.score));
+  const maxScore = Math.max(200, ...rows.map((r) => r.score));
 
   useEffect(() => {
     if (!scoreboard?.visible) return;
@@ -194,4 +194,3 @@ export default function ScoreboardSection({ committee, session }) {
     </section>
   );
 }
-

@@ -17,6 +17,12 @@ const flagByNation = {
   'South Korea': '🇰🇷', 'Saudi Arabia': '🇸🇦', Indonesia: '🇮🇩', Netherlands: '🇳🇱', Turkey: '🇹🇷', Poland: '🇵🇱'
 };
 
+const normalizeScoreInput = (value) => {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return 0;
+  return Math.max(0, Math.min(200, parsed));
+};
+
 export default function ManageScoreboard() {
   const [committee, setCommittee] = useState('WHO');
   const [scoreboard, setScoreboard] = useState(null);
@@ -49,11 +55,16 @@ export default function ManageScoreboard() {
 
   const saveRow = async (nation) => {
     const row = draft[nation] || { score: 0, badge: '' };
-    await updateScoreboardNation(committee, nation, {
-      score: Math.max(0, Math.min(100, Number(row.score || 0))),
-      badge: row.badge || '',
-      rank: 0
-    });
+    try {
+      await updateScoreboardNation(committee, nation, {
+        score: normalizeScoreInput(row.score),
+        badge: row.badge || '',
+        rank: 0
+      });
+    } catch (error) {
+      console.error('Failed to save scoreboard row:', error);
+      alert('Failed to save this row. Please check Firebase rules/env and try again.');
+    }
   };
 
   const saveAll = async () => {
@@ -63,13 +74,16 @@ export default function ManageScoreboard() {
         Object.entries(draft || {}).map(([nation, d]) => [
           nation,
           {
-            score: Math.max(0, Math.min(100, Number(d?.score || 0))),
+            score: normalizeScoreInput(d?.score),
             badge: d?.badge || '',
             rank: 0
           }
         ])
       );
       await updateScoreboard(committee, { scores: normalizedScores });
+    } catch (error) {
+      console.error('Failed to save all scoreboard rows:', error);
+      alert('Failed to save all scores. Please check Firebase rules/env and try again.');
     } finally {
       setSavingAll(false);
     }
@@ -117,7 +131,7 @@ export default function ManageScoreboard() {
               <tr className="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-700">
                 <th className="py-3 px-2">Nation</th>
                 <th className="py-3 px-2">Flag</th>
-                <th className="py-3 px-2">Score (0-100)</th>
+                <th className="py-3 px-2">Score (0-200)</th>
                 <th className="py-3 px-2">Badge / Award</th>
                 <th className="py-3 px-2">Custom Badge</th>
                 <th className="py-3 px-2">Save</th>
@@ -132,7 +146,7 @@ export default function ManageScoreboard() {
                     <input
                       type="number"
                       min={0}
-                      max={100}
+                      max={200}
                       value={draft[row.nation]?.score ?? 0}
                       onChange={(e) => updateRow(row.nation, { score: e.target.value })}
                       className="w-24 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white"
@@ -184,4 +198,3 @@ export default function ManageScoreboard() {
     </div>
   );
 }
-
